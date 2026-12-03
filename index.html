@@ -193,7 +193,7 @@ h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: .02em; margin
   .nav .container { gap: 12px; }
   .user-chip .role { display: none; }
 }
-@media (max-width: 1120px) {
+@media (max-width: 1220px) {
   .nav-links { display: none; }
   .burger { display: inline-flex; }
   .nav-actions { margin-left: auto; }
@@ -639,6 +639,37 @@ footer { border-top: 1px solid var(--line); background: var(--bg-2); margin-top:
 .info-grid small { display: block; font-size: 10.5px; color: var(--dim); text-transform: uppercase; letter-spacing: .12em; font-weight: 700; margin-bottom: 4px; }
 .info-grid b { font-size: 14px; }
 
+/* =====================================================================
+   13. REGISTRATION FORM (#register)
+   ===================================================================== */
+.nav-link.reg-link { color: var(--gold-hi); }
+.reg { max-width: 900px; display: flex; flex-direction: column; gap: 18px; }
+.reg-form { display: flex; flex-direction: column; gap: 18px; scroll-margin-top: calc(var(--nav-h) + 50px); }
+.reg-notice { border: 1px solid rgba(139,92,246,.4); background: rgba(109,40,217,.1); border-radius: 13px; padding: 16px; margin: 18px 0 20px; }
+.reg-notice strong { color: var(--purple-3); font-size: 14px; }
+.reg-stages { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 14px; }
+.reg-stage { background: var(--bg-2); border: 1px solid var(--line-2); border-radius: 12px; padding: 12px 8px; text-align: center; min-width: 0; }
+.reg-stage b { display: block; color: var(--purple-3); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; }
+.reg-stage span { display: block; font-family: var(--font-display); font-size: 18px; font-weight: 700; margin-top: 6px; text-transform: uppercase; }
+.reg-stage small { display: block; color: var(--dim); font-size: 10.5px; margin-top: 3px; }
+.reg-stage.final { border-color: rgba(212,175,55,.5); background: linear-gradient(180deg, rgba(212,175,55,.12), var(--bg-2)); }
+.reg-stage.final b { color: var(--gold); }
+.reg-title { display: flex; align-items: center; gap: 10px; font-size: 24px; margin-bottom: 18px; }
+.reg-num { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: rgba(109,40,217,.25); border: 1px solid rgba(139,92,246,.4); color: var(--purple-3); font-size: 13px; font-family: var(--font-body); }
+.reg-choice { display: inline-flex; align-items: center; gap: 9px; padding: 10px 13px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--bg-2); font-size: 13.5px; cursor: pointer; transition: border-color .2s, background .2s; text-transform: none; letter-spacing: 0; font-weight: 500; color: var(--text); }
+.reg-choice:hover { border-color: rgba(139,92,246,.5); }
+.reg-choice:has(input:checked) { border-color: var(--purple-2); background: rgba(109,40,217,.18); }
+.reg-choice input { width: 16px; height: 16px; margin: 0; accent-color: var(--purple-2); }
+.reg-checks { display: grid; gap: 12px; }
+.reg-checks label { display: flex; gap: 11px; align-items: flex-start; line-height: 1.5; font-size: 14px; color: #dcd9e6; cursor: pointer; }
+.reg-checks input { width: 17px; height: 17px; margin-top: 2px; flex: none; accent-color: var(--purple-2); }
+.reg-status { display: none; margin-top: 15px; padding: 14px; border-radius: 10px; line-height: 1.5; font-size: 13.5px; }
+.reg-status.show { display: block; }
+.reg-status.ok { background: rgba(52,211,153,.1); border: 1px solid rgba(52,211,153,.35); color: #b7f4d3; }
+.reg-status.err { background: rgba(244,63,94,.1); border: 1px solid rgba(244,63,94,.35); color: #ffd0d9; }
+.reg .field label { text-transform: none; letter-spacing: 0; font-size: 13px; color: #e8e4f4; }
+@media (max-width: 650px) { .reg-stages { grid-template-columns: repeat(2, 1fr); } .reg-stage.final { grid-column: 1 / -1; } }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
@@ -692,7 +723,7 @@ footer { border-top: 1px solid var(--line); background: var(--bg-2); margin-top:
         <p class="muted small" style="max-width:340px">The competitive home for Roblox's best players. Structured brackets, verified results and a Hall of Fame that remembers every champion.</p>
         <p class="small" style="font-family:var(--font-display);letter-spacing:.2em;color:var(--gold);font-weight:700;margin-top:14px">ONE GAME. ONE TOURNAMENT. ONE CHAMPION.</p>
       </div>
-      <div><h5>Compete</h5><a href="#tournaments">Tournaments</a><a href="#brackets">Brackets</a><a href="#games">Games</a></div>
+      <div><h5>Compete</h5><a href="#register">Register</a><a href="#tournaments">Tournaments</a><a href="#brackets">Brackets</a><a href="#games">Games</a></div>
       <div><h5>Standings</h5><a href="#leaderboard">Leaderboard</a><a href="#winners">Hall of Fame</a><a href="#players">Players</a></div>
       <div><h5>Organisation</h5><a href="#admin">Admin</a><button class="linklike" data-action="open-auth">Account</button><button class="linklike" data-action="about-data">Data &amp; privacy</button></div>
     </div>
@@ -919,6 +950,11 @@ const RIC_CONFIG = {
   DATA_SOURCE: "local",
   SERVER_ADMIN_CHECK: false,
   SUPABASE_TABLE: "ric_data",
+  /* INTEGRATION POINT — registration form submissions go to THIS Supabase
+     project (separate from the Vault V sign-in project). Publishable key only. */
+  REGISTRATIONS_TABLE: "registrations",
+  REGISTRATION_SUPABASE_URL: "https://pfuzbrynygapuhnjgurz.supabase.co",
+  REGISTRATION_SUPABASE_KEY: "sb_publishable_FXTVXCm6XnwJxHgaHOrF6A_6un_0NAq",
   STORAGE_KEY: "ric_demo_data_v1",
   DEMO_PREVIEW_KEY: "ric_demo_admin_preview",
   AUTH_TIMEOUT_MS: 9000,
@@ -1887,6 +1923,7 @@ const NAV = [
   { route: "leaderboard", label: "Leaderboard", ic: "chart" },
   { route: "winners", label: "Winners", ic: "crown" },
   { route: "players", label: "Players", ic: "users" },
+  { route: "register", label: "Register", ic: "flag", cls: "reg-link" },
   { route: "admin", label: "Admin", ic: "shield", cls: "admin-link" },
 ];
 const NAV_ALIAS = { tournament: "tournaments", player: "players" };
@@ -2087,6 +2124,7 @@ Pages.home = () => {
         <div class="hero-tag">ONE GAME. ONE TOURNAMENT. ONE CHAMPION.</div>
         <div class="hero-ctas">
           <a href="#tournaments" class="btn btn-gold btn-lg">${icon("trophy")} View Tournaments</a>
+          <a href="#register" class="btn btn-primary btn-lg">${icon("flag")} Register</a>
           <a href="#brackets" class="btn btn-ghost btn-lg">${icon("bracket")} Live Brackets</a>
         </div>
         <div class="hero-stats">
@@ -3099,6 +3137,217 @@ RIC_AUTH.setIdentity({ id: "user-uuid", username: "name" });  // or null</div>`;
 <script>
 "use strict";
 /* =====================================================================
+   §8b  REGISTRATION  (#register)
+   ---------------------------------------------------------------------
+   The official RIC registration form. Visitors open the Register tab,
+   press "Start registration", and the form loads in. Submissions are
+   INSERTED into the Supabase table `registrations` (SQL: see the
+   "registrations" block below, or the setup SQL sent with this file).
+   Row Level Security lets anyone submit, but only RIC admins can read,
+   update or delete submissions — personal details never become public.
+   ===================================================================== */
+const ACTIONS_EXTRA = {}, FILTERS_EXTRA = {};
+const REG_STAGES = [
+  { stage: "Qualifiers", game: "BedWars", note: "Opening stage" },
+  { stage: "Quarter-finals", game: "Blade Ball", note: "Top qualifiers" },
+  { stage: "Semi-final 1", game: "Arsenal", note: "First semi" },
+  { stage: "Semi-final 2", game: "Combat Warriors", note: "Second semi" },
+  { stage: "Grand Final", game: "Rivals", note: "Decides champion" },
+];
+const REG_DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+
+Pages.register = (r) => {
+  const open = r.query.open === "1";
+  return `
+  <div class="page-head"><div class="container" style="max-width:900px"><div class="eyebrow">Official tournament registration</div><h1 class="page-title">RIC <span class="gold-text">Championship</span></h1><p class="page-sub" style="letter-spacing:.12em;font-family:var(--font-display);font-weight:700;font-size:17px">ONE TOURNAMENT. FIVE GAMES. ONE CHAMPION.</p></div></div>
+  <div class="container reg">
+    <section class="card card-pad">
+      <p class="muted" style="margin-top:0;line-height:1.65">Welcome to the Roblox Inter-Game Championship. RIC is one complete tournament—not separate game registrations. By registering, you are entering the full competition and agree to participate in every stage you qualify for.</p>
+      <div class="reg-notice">
+        <strong>How the tournament works</strong>
+        <div class="reg-stages">${REG_STAGES.map((s, i) => `<div class="reg-stage ${i === REG_STAGES.length - 1 ? "final" : ""}"><b>${esc(s.stage)}</b><span>${esc(s.game)}</span><small>${esc(s.note)}</small></div>`).join("")}</div>
+      </div>
+      <p class="muted" style="margin-bottom:0;line-height:1.65">You do not choose a game during registration. All registered players begin in BedWars qualifiers. Players who advance continue through the later stages in the listed order. The final takes place in Roblox Rivals.</p>
+      <div id="regLauncher" class="row mt-3 ${open ? "hidden" : ""}"><button class="btn btn-gold btn-lg" data-action="open-reg-form">${icon("flag")} Start registration</button><span class="small dim">Takes about 2 minutes.</span></div>
+    </section>
+    <div id="regMount">${open ? regFormHTML() : ""}</div>
+  </div>`;
+};
+Pages.after_register = (r) => { if (r.query.open === "1") wireRegForm(); };
+
+function regFormHTML() {
+  return `
+  <form id="regForm" class="reg-form" novalidate>
+    <section class="card card-pad">
+      <h2 class="reg-title"><span class="reg-num">01</span> Player information</h2>
+      <div class="grid-2">
+        <div class="field"><label for="reg-fullname">Full name *</label><input class="input" id="reg-fullname" name="full_name" required maxlength="80" placeholder="Your name"></div>
+        <div class="field"><label for="reg-roblox">Roblox username *</label><input class="input" id="reg-roblox" name="roblox_username" required maxlength="30" placeholder="Your exact Roblox username"></div>
+        <div class="field"><label for="reg-profile">Roblox profile URL</label><input class="input" id="reg-profile" name="roblox_profile_url" type="url" maxlength="300" placeholder="https://www.roblox.com/users/..."><div class="small dim">Optional, but it helps admins verify your account.</div></div>
+        <div class="field"><label for="reg-discord">Discord username *</label><input class="input" id="reg-discord" name="discord_username" required maxlength="50" placeholder="Your Discord username"></div>
+        <div class="field"><label for="reg-country">Country *</label><input class="input" id="reg-country" name="country" required maxlength="60" placeholder="Country"></div>
+        <div class="field"><label for="reg-age">Age group *</label><select class="select" id="reg-age" name="age_group" required><option value="">Select age group</option><option>Under 13</option><option>13–15</option><option>16–17</option><option>18+</option></select></div>
+      </div>
+    </section>
+
+    <section class="card card-pad">
+      <h2 class="reg-title"><span class="reg-num">02</span> Tournament entry</h2>
+      <div class="field">
+        <label>Entry type *</label>
+        <div class="row"><label class="reg-choice"><input type="radio" name="entry_type" value="Solo" required> Solo</label><label class="reg-choice"><input type="radio" name="entry_type" value="Team" required> Team</label></div>
+        <div class="small dim mt-1">Choose how you are entering. The RIC admin team will confirm the tournament's player/team format.</div>
+      </div>
+      <div id="regTeam" class="grid-2 hidden">
+        <div class="field"><label for="reg-team">Team name *</label><input class="input" id="reg-team" name="team_name" maxlength="50" placeholder="Team name"></div>
+        <div class="field"><label for="reg-mates">Teammate Roblox usernames</label><textarea class="textarea" id="reg-mates" name="teammates" rows="3" maxlength="500" placeholder="Enter each teammate's Roblox username"></textarea></div>
+      </div>
+      <div class="field" style="margin-bottom:0">
+        <label>RIC stage order</label>
+        <input class="input" value="BedWars → Blade Ball → Arsenal → Combat Warriors → Roblox Rivals" readonly aria-label="RIC stage order">
+        <div class="small dim mt-1">This is the fixed tournament format. There is no Blox Fruits stage and no individual game selection.</div>
+      </div>
+    </section>
+
+    <section class="card card-pad">
+      <h2 class="reg-title"><span class="reg-num">03</span> Availability</h2>
+      <div class="field"><label>Which days are you usually available? *</label>
+        <div class="row">${REG_DAYS.map((d) => `<label class="reg-choice"><input type="checkbox" name="availability_days" value="${d}"> ${d}</label>`).join("")}</div></div>
+      <div class="field"><label for="reg-time">Preferred time (include your time zone) *</label><input class="input" id="reg-time" name="preferred_time" required maxlength="100" placeholder="e.g. 6 PM–9 PM GST (UAE)"></div>
+      <div class="field" style="margin-bottom:0"><label for="reg-notes">Anything the organisers should know?</label><textarea class="textarea" id="reg-notes" name="notes" rows="3" maxlength="500" placeholder="Optional"></textarea></div>
+    </section>
+
+    <section class="card card-pad">
+      <h2 class="reg-title"><span class="reg-num">04</span> Rules and confirmation</h2>
+      <div class="reg-checks">
+        <label><input type="checkbox" name="confirm_full_tournament" required> <span>I understand that RIC is one complete tournament and that registration enters me into the full competition, not just one game. *</span></label>
+        <label><input type="checkbox" name="confirm_stages" required> <span>I understand the stages: BedWars qualifiers, Blade Ball quarter-finals, Arsenal and Combat Warriors semi-finals, and Roblox Rivals grand final. *</span></label>
+        <label><input type="checkbox" name="confirm_username" required> <span>My Roblox username and registration details are correct. *</span></label>
+        <label><input type="checkbox" name="confirm_fair_play" required> <span>I agree to play fairly and not use exploits, cheats, or unfair advantages. *</span></label>
+        <label><input type="checkbox" name="confirm_updates" required> <span>I agree to follow match schedules and organiser instructions, and understand that registration does not guarantee a place if the tournament reaches its player limit. *</span></label>
+      </div>
+    </section>
+
+    <section class="card card-pad">
+      <button class="btn btn-primary btn-lg" type="submit" id="regSubmit" style="width:100%">SUBMIT RIC REGISTRATION</button>
+      <div id="regStatus" class="reg-status" role="status" aria-live="polite"></div>
+    </section>
+    <p class="small dim" style="text-align:center">RIC — Roblox Inter-Game Championship<br>Unofficial community tournament. RIC is not affiliated with Roblox Corporation or the developers of the games listed.</p>
+  </form>`;
+}
+
+function regStatus(type, text) { const s = $("#regStatus"); s.className = "reg-status show " + type; s.textContent = text; }
+
+/** Insert one registration into the registrations project (REST, publishable key).
+ *  RLS on that table allows INSERT only — nobody can read submissions with this key. */
+async function submitRegistration(row) {
+  const url = RIC_CONFIG.REGISTRATION_SUPABASE_URL, key = RIC_CONFIG.REGISTRATION_SUPABASE_KEY;
+  if (!url || !key) throw new Error("Supabase is not configured.");
+  const res = await fetch(`${url}/rest/v1/${RIC_CONFIG.REGISTRATIONS_TABLE}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json", apikey: key, Authorization: `Bearer ${key}`, Prefer: "return=minimal" },
+    body: JSON.stringify(row),
+  });
+  if (!res.ok) { let j = {}; try { j = await res.json(); } catch {} const e = new Error(j.message || "HTTP " + res.status); e.code = j.code; throw e; }
+}
+function regErrorText(err) {
+  const code = err && err.code, msg = String((err && err.message) || "").toLowerCase();
+  if (code === "23505" || msg.includes("duplicate")) return "This Roblox username is already registered for RIC. Contact the organisers if you need to change your entry.";
+  if (code === "42P01" || code === "PGRST205" || msg.includes("does not exist") || msg.includes("could not find the table")) return "Registrations are not open online yet (the registrations table has not been set up). Please contact the RIC organisers.";
+  if (code === "23514") return "Some details were not accepted. Please check every required field and try again.";
+  if (msg.includes("failed to fetch") || msg.includes("network")) return "Can't reach the RIC server. Check your connection and try again.";
+  return "Registration could not be submitted. Please try again or contact the RIC organisers.";
+}
+
+function wireRegForm() {
+  const form = $("#regForm"); if (!form || form.dataset.wired) return;
+  form.dataset.wired = "1";
+  const team = $("#regTeam"), teamName = $("#reg-team");
+  $$('input[name="entry_type"]', form).forEach((radio) => radio.addEventListener("change", () => {
+    const isTeam = $('input[name="entry_type"]:checked', form).value === "Team";
+    team.classList.toggle("hidden", !isTeam); teamName.required = isTeam;
+  }));
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const days = $$('input[name="availability_days"]:checked', form).map((x) => x.value);
+    if (!form.checkValidity()) { form.reportValidity(); return regStatus("err", "Please complete every required field (marked *)."); }
+    if (!days.length) return regStatus("err", "Please select at least one available day.");
+    const v = (n) => { const el = form.elements[n]; const s = el ? String(el.value).trim() : ""; return s || null; };
+    const c = (n) => !!(form.elements[n] && form.elements[n].checked);
+    const entry = $('input[name="entry_type"]:checked', form).value;
+    const row = {
+      full_name: v("full_name"), roblox_username: v("roblox_username"), roblox_profile_url: v("roblox_profile_url"),
+      discord_username: v("discord_username"), country: v("country"), age_group: v("age_group"),
+      entry_type: entry, team_name: entry === "Team" ? v("team_name") : null, teammates: entry === "Team" ? v("teammates") : null,
+      availability_days: days, preferred_time: v("preferred_time"), notes: v("notes"),
+      confirm_full_tournament: c("confirm_full_tournament"), confirm_stages: c("confirm_stages"), confirm_username: c("confirm_username"),
+      confirm_fair_play: c("confirm_fair_play"), confirm_updates: c("confirm_updates"),
+      tournament: "RIC — Roblox Inter-Game Championship",
+      stages: ["BedWars Qualifiers", "Blade Ball Quarter-finals", "Arsenal Semi-final 1", "Combat Warriors Semi-final 2", "Roblox Rivals Grand Final"],
+      registered_at: new Date().toISOString(),
+    };
+    const btn = $("#regSubmit"); btn.disabled = true; btn.textContent = "SUBMITTING...";
+    $("#regStatus").className = "reg-status";
+    try {
+      await submitRegistration(row);
+      regStatus("ok", "Registration submitted successfully! The RIC organisers will contact you with tournament updates.");
+      UI.toast("Registration submitted", row.roblox_username, "gold");
+      form.reset(); team.classList.add("hidden"); teamName.required = false;
+    } catch (err) {
+      console.error("[RIC registration]", err);
+      regStatus("err", regErrorText(err));
+    } finally { btn.disabled = false; btn.textContent = "SUBMIT RIC REGISTRATION"; }
+  });
+}
+
+/* Register-tab button: load the form in place. */
+ACTIONS_EXTRA["open-reg-form"] = () => {
+  $("#regLauncher").classList.add("hidden");
+  $("#regMount").innerHTML = regFormHTML();
+  wireRegForm();
+  history.replaceState(null, "", "#register?open=1");
+  Router.current = Router.parse();
+  $("#regForm").scrollIntoView({ behavior: "smooth", block: "start" });
+  setTimeout(() => $("#reg-fullname").focus({ preventScroll: true }), 400);
+};
+
+/* ---------------------------------------------------------------------
+   ADMIN → Registrations
+   Submissions live in a separate Supabase project from Vault V, so a
+   Vault V session can't read them (by design, RLS allows insert only).
+   Admins view and manage them in the Supabase dashboard.
+   --------------------------------------------------------------------- */
+ADMIN_TABS.splice(4, 0, { id: "registrations", label: "Registrations", ic: "flag", group: "Competition" });
+AdminViews.registrations = () => {
+  const ref = (RIC_CONFIG.REGISTRATION_SUPABASE_URL.match(/https:\/\/([a-z0-9]+)\.supabase\.co/) || [])[1] || "";
+  return adminHead("Registrations", "Submissions from the public registration form.") + `
+  <div class="card card-pad">
+    <div class="row" style="gap:16px;align-items:flex-start">
+      <span class="kpi" style="padding:0"><span class="ic" style="position:static">${icon("database")}</span></span>
+      <div style="flex:1;min-width:240px">
+        <h3 style="font-size:22px;margin-bottom:8px">Stored in Supabase</h3>
+        <p class="muted small" style="margin:0 0 14px">Registrations are saved to the <span class="mono">${esc(RIC_CONFIG.REGISTRATIONS_TABLE)}</span> table in project <span class="mono">${esc(ref)}</span>. For privacy, the website can only <b>add</b> registrations — nobody can read them from the browser. View, filter, approve (set <span class="mono">status</span>) or export them in the Supabase dashboard.</p>
+        <div class="row">
+          <a class="btn btn-primary btn-sm" href="https://supabase.com/dashboard/project/${esc(ref)}/editor" target="_blank" rel="noopener noreferrer">${icon("database", "icon-sm")} Open Table Editor</a>
+          <a class="btn btn-ghost btn-sm" href="https://supabase.com/dashboard/project/${esc(ref)}/sql/new" target="_blank" rel="noopener noreferrer">${icon("edit", "icon-sm")} Open SQL Editor</a>
+          <a class="btn btn-ghost btn-sm" href="#register?open=1">${icon("eye", "icon-sm")} View the form</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <h3 class="mt-3" style="font-size:20px;margin-bottom:10px">Useful queries</h3>
+  <div class="code">-- Newest first
+select created_at, status, full_name, roblox_username, discord_username, country, age_group,
+       entry_type, team_name, availability_days, preferred_time, notes
+from public.registrations order by created_at desc;
+
+-- Approve / reject
+update public.registrations set status = 'approved' where roblox_username ilike 'SomeUser';
+update public.registrations set status = 'rejected' where roblox_username ilike 'SomeUser';</div>`;
+};
+</script>
+<script>
+"use strict";
+/* =====================================================================
    §9  ACTIONS — one delegated click handler for every [data-action].
    No decorative buttons: every data-action below does real work.
    ===================================================================== */
@@ -3119,25 +3368,8 @@ const ACTIONS = {
   }),
 
   /* ---------- player registration (signed-in users) ---------- */
-  "register": (el) => {
-    const t = Logic.tournament(el.dataset.id);
-    const user = RIC_AUTH.getCurrentUser();
-    if (!user) { UI.toast("Sign in to register", "Create an account or sign in first.", "info"); return UI.openAuth(); }
-    if (!t || t.status !== "Registration Open") return UI.toast("Registration closed", "", "error");
-    if (t.participants.length >= t.maxSize) return UI.toast("Tournament full", "", "error");
-    if (t.format === "Team") return UI.toast("Team registration", "Team captains register their squad with an RIC admin.", "info");
-    let p = DataStore.data.players.find((x) => x.authUserId === user.id);
-    if (!p) {
-      p = { id: Logic.player("pl_" + user.username.toLowerCase()) ? uid("pl") : "pl_" + user.username.toLowerCase(), name: user.username, username: user.username, kind: "player", robloxId: "unverified", verified: false, bio: "", joinedAt: new Date().toISOString(), coinAdjust: 0, authUserId: user.id };
-      DataStore.data.players.push(p);
-    }
-    if (t.participants.includes(p.id)) return UI.toast("Already registered", "", "info");
-    t.participants.push(p.id);
-    DataStore.data.audit.unshift({ id: uid("log"), at: new Date().toISOString(), actor: user.username, action: "Player registered", entity: "tournament:" + t.name, before: null, after: { participant: p.name } });
-    DataStore.save();   // NOTE: with DATA_SOURCE "supabase", registrations need their own table + policy (see §3).
-    UI.toast("You're registered!", t.name, "gold");
-    rerender();
-  },
+  /* Tournament "Register" buttons open the official registration form (§8b). */
+  "register": () => Router.go("register?open=1"),
 
   /* ---------- tournaments ---------- */
   "admin-new-tournament": () => RIC_AUTH.canEdit() && openTournamentModal(null),
@@ -3369,6 +3601,8 @@ const ACTIONS = {
   },
 };
 
+Object.assign(ACTIONS, ACTIONS_EXTRA);   // registration actions (§8b)
+
 /* change-event actions (selects) */
 const CHANGE_ACTIONS = {
   "pick-bracket": (el) => Router.go("brackets/" + el.value),
@@ -3384,6 +3618,7 @@ const FILTERS = {
   "at-": () => renderAdminTournaments(), "mm-": () => renderMatchTable(), "ap-": () => renderAdminPlayers(),
   "rw-": () => renderRewardTable(), "au-": () => renderAudit(),
 };
+Object.assign(FILTERS, FILTERS_EXTRA);
 function runFilter(el) { const key = Object.keys(FILTERS).find((k) => el.dataset.filter.startsWith(k)); if (key) FILTERS[key](); }
 
 document.addEventListener("click", (e) => {
@@ -3436,7 +3671,8 @@ RIC_AUTH.onChange((s) => {
   if (s.status === "signed-in" && !wasSignedIn) UI.toast("Signed in", s.isAdmin ? `${s.user.username} · Administrator` : s.user.username, s.isAdmin ? "gold" : "success");
   if (!RIC_AUTH.canEdit() && AdminState.dirty) AdminState.discardDraft();
   if (s.status === "signed-in" && s.isAdmin && $("#authModal").classList.contains("show") && Router.current.name === "admin") UI.closeAuth();
-  Router.render({ keepScroll: true });
+  // Never wipe a half-filled registration form: only refresh the nav there.
+  if (Router.current.name === "register") renderNav(); else Router.render({ keepScroll: true });
 });
 
 function boot() {
